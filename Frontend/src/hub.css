@@ -1,0 +1,675 @@
+.hub {
+  min-height: 100svh;
+  padding-bottom: 80px;
+  overflow-wrap: anywhere;
+}
+.hub-width {
+  width: min(88%, 1100px);
+  margin: auto;
+}
+.hub header {
+  border-bottom: 1px solid var(--line);
+}
+.hub header .hub-width,
+.hub nav,
+.who,
+.welcome,
+.goal,
+.ledger,
+.feed-title,
+.job,
+.sum,
+.sum span,
+.route-plan li,
+.tools,
+.tools label,
+.totals {
+  display: flex;
+  align-items: center;
+}
+.hub header .hub-width,
+.welcome,
+.ledger,
+.feed-title,
+.sum,
+.route-plan li,
+.totals {
+  justify-content: space-between;
+}
+.hub header .hub-width {
+  min-height: 78px;
+}
+.hub nav {
+  gap: 40px;
+}
+.hub nav a {
+  line-height: 76px;
+  border-bottom: 2px solid transparent;
+  font-weight: 550;
+  color: var(--muted);
+}
+.hub nav a.active {
+  border-color: var(--red);
+  color: var(--ink);
+  font-weight: 700;
+}
+.who {
+  gap: 18px;
+}
+.who a,
+.job-icon,
+.refresh,
+.hub .close {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: var(--paper);
+  font-weight: 700;
+}
+.who a {
+  background: var(--ink);
+  color: white;
+  font-size: 14px;
+}
+.who button {
+  padding: 8px 0 8px 6px;
+}
+.hub :is(h1, h2, h3) {
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.hub h1 {
+  font-size: clamp(40px, 4.2vw, 60px);
+}
+.hub h2 {
+  font-size: clamp(26px, 2.4vw, 34px);
+}
+.welcome {
+  margin: 39px 0 25px;
+  gap: 12px;
+}
+.welcome p {
+  margin-top: 7px;
+}
+.hub .btn {
+  min-height: 46px;
+  padding: 11px 23px;
+  flex-shrink: 0;
+}
+.goal {
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 246px;
+  position: relative;
+  overflow: hidden;
+  justify-content: space-between;
+  padding: 34px 6% 34px 4%;
+}
+.balance {
+  width: 57%;
+  max-width: 555px;
+}
+.balance h2 {
+  font-size: 21px;
+  letter-spacing: -0.015em;
+  font-weight: 550;
+}
+.figure {
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  font-size: 66px;
+  line-height: 1.2;
+  margin: 8px 0 18px;
+}
+.figure span {
+  font-size: 0.46em;
+  color: #c5bfbc;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.balance progress {
+  width: 100%;
+  height: 9px;
+  display: block;
+  appearance: none;
+  background: #464341;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #ee2845;
+}
+.balance progress::-webkit-progress-bar {
+  background: #464341;
+}
+.balance progress::-webkit-progress-value {
+  background: #ee2845;
+}
+.balance progress::-moz-progress-bar {
+  background: #ee2845;
+}
+.ledger {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #e8e2de;
+}
+.hero-pass {
+  width: 32%;
+  max-width: 295px;
+  transform: rotate(-7deg);
+}
+.hero-pass .personal {
+  margin: 0;
+}
+.hero-pass .hint {
+  display: none;
+}
+.hero-pass .surfaces {
+  box-shadow: 0 15px 30px #0005;
+}
+.demo-note {
+  margin: 9px 0 30px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.hub-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  gap: 5%;
+  align-items: start;
+}
+.feed-title {
+  margin: 6px 0 20px;
+  gap: 6px;
+}
+.feed-title a,
+.edit,
+.more,
+.back-work,
+.hub [role="alert"] button,
+.hub .empty a,
+.route-plan p a {
+  color: var(--darkred);
+  font-weight: 650;
+  font-size: 15px;
+}
+.feed-title a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.job {
+  width: 100%;
+  gap: 17px;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  text-align: left;
+  transition: color 0.17s;
+}
+.job:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+.job:hover strong,
+.route-plan button:not(.btn):hover,
+.hub nav a:hover,
+.who button:hover {
+  color: var(--red);
+}
+.job-icon {
+  background: #fff;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 12px;
+}
+.job-info {
+  flex: 1;
+}
+.job strong,
+.pay b {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  display: block;
+}
+.job-info span,
+.pay span,
+.route-plan li span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.job-info i {
+  display: inline-block;
+  vertical-align: middle;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 100%;
+  margin: 0 5px;
+}
+.pay {
+  text-align: right;
+}
+.pay .instant {
+  color: var(--darkred);
+  font-weight: 650;
+}
+.edit,
+.back-work,
+.more {
+  display: inline-block;
+  margin: 22px 0 6px;
+}
+.route-plan {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 26px;
+  border-radius: 16px;
+}
+.route-plan h2 {
+  font-size: 26px;
+}
+.route-plan p {
+  font-size: 15px;
+  margin: 9px 0;
+}
+.route-plan ol {
+  margin: 20px 0 0;
+  list-style: none;
+  padding: 0;
+  counter-reset: g;
+}
+.route-plan li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+  gap: 10px;
+  counter-increment: g;
+}
+.route-plan li::before {
+  content: counter(g, decimal-leading-zero);
+  font-size: 13px;
+  color: var(--red);
+  font-weight: 700;
+}
+.route-plan li button {
+  flex: 1;
+  text-align: left;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.route-plan li span {
+  font-weight: 400;
+}
+.sum {
+  border-top: 1px dashed #bcb5b1;
+  padding: 14px 0 8px;
+}
+.sum span {
+  gap: 7px;
+}
+.sum strong {
+  font-size: 23px;
+}
+.route-plan small {
+  display: block;
+  color: var(--muted);
+}
+.route-plan .btn,
+.hub dialog .btn {
+  margin-top: 20px;
+  width: 100%;
+}
+.tools {
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.tools label,
+.tools select,
+.hub dialog input:not([type="checkbox"]),
+.hub textarea {
+  border: 1px solid #d3cac5;
+  border-radius: 10px;
+  padding: 12px;
+  background: white;
+  min-height: 48px;
+}
+.tools label {
+  flex: 1;
+  gap: 10px;
+}
+.tools input {
+  width: 100%;
+  background: none;
+  border: 0;
+  min-width: 0;
+}
+.tools label:focus-within {
+  outline: 2px solid var(--ink);
+}
+.tools input:focus {
+  outline: none;
+}
+.totals {
+  padding: 20px 0;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  color: var(--muted);
+}
+.totals strong {
+  display: block;
+  color: var(--ink);
+  font-size: 27px;
+  letter-spacing: -0.04em;
+}
+body:has(.hub dialog[open]) {
+  overflow: hidden;
+}
+.hub dialog {
+  color: var(--ink);
+  background: var(--paper);
+  border: none;
+  border-radius: 20px;
+  width: min(94%, 560px);
+  max-height: 90svh;
+  padding: 0;
+}
+.hub dialog::backdrop {
+  background: #19171688;
+}
+.hub article {
+  padding: 34px;
+}
+.hub .close {
+  float: right;
+  margin: -12px -12px 8px 12px;
+}
+.hub dialog h2 {
+  font-size: 34px;
+  margin: 10px 0 18px;
+}
+.hub dialog h3 {
+  margin: 23px 0 8px;
+  font-size: 19px;
+}
+.hub dialog p {
+  margin: 9px 0;
+}
+.hub dialog ul {
+  padding-left: 22px;
+  color: var(--muted);
+}
+.hub .terms {
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+}
+.hub .terms b {
+  font-size: 21px;
+}
+.hub dialog form {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.hub dialog label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.hub dialog :is(textarea, input:not([type="checkbox"])) {
+  display: block;
+  font-weight: 400;
+  margin-top: 6px;
+  width: 100%;
+  resize: vertical;
+}
+.hub dialog input[type="checkbox"] {
+  accent-color: var(--red);
+  width: 17px;
+  height: 17px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.hub dialog [role="alert"] {
+  color: var(--darkred);
+}
+.hub dialog [role="status"] {
+  display: block;
+  margin-bottom: 12px;
+}
+@media (max-width: 950px) {
+  .hub-width {
+    width: 91%;
+  }
+  .hub-columns {
+    grid-template-columns: minmax(0, 1fr) 35%;
+    gap: 3%;
+  }
+  .route-plan {
+    padding: 19px;
+  }
+  .job-icon {
+    display: none;
+  }
+  .job {
+    gap: 10px;
+  }
+  .hub nav {
+    gap: 23px;
+  }
+  .goal {
+    min-height: 220px;
+  }
+}
+@media (max-width: 760px) {
+  .hub-width {
+    width: 90%;
+  }
+  .hub header .hub-width {
+    flex-wrap: wrap;
+    padding-top: 13px;
+  }
+  .hub nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .hub nav a {
+    line-height: 45px;
+    font-size: 15px;
+  }
+  .welcome {
+    margin: 25px 0 20px;
+  }
+  .welcome p {
+    font-size: 14px;
+  }
+  .welcome .btn {
+    display: none;
+  }
+  .goal {
+    padding: 24px 20px;
+    min-height: 184px;
+    border-radius: 15px;
+  }
+  .balance {
+    width: 100%;
+    max-width: none;
+  }
+  .balance h2 {
+    font-size: 17px;
+  }
+  .figure {
+    font-size: 45px;
+    margin: 7px 0 22px;
+  }
+  .ledger {
+    font-size: 13px;
+  }
+  .hero-pass {
+    width: 38%;
+    position: absolute;
+    right: 5%;
+    top: 12%;
+    max-width: 148px;
+  }
+  .hub-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .feed,
+  .route-plan {
+    width: 100%;
+  }
+  .feed-title {
+    margin: 0 0 16px;
+  }
+  .feed-title a {
+    font-size: 14px;
+  }
+  .job {
+    padding: 18px 0;
+    gap: 8px;
+  }
+  .job strong,
+  .pay b {
+    font-size: 18px;
+  }
+  .job-info span,
+  .pay span {
+    font-size: 12px;
+  }
+  .job > svg {
+    display: none;
+  }
+  .pay {
+    max-width: 32%;
+  }
+  .job-info i {
+    margin: 0 2px;
+  }
+  .tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tools label {
+    grid-column: 1/-1;
+  }
+  .tools select {
+    min-width: 0;
+    padding: 8px;
+    font-size: 14px;
+  }
+  .demo-note {
+    margin: 8px 0 24px;
+    font-size: 12px;
+  }
+  .hub article {
+    padding: 23px;
+  }
+  .hub dialog h2 {
+    font-size: 29px;
+  }
+  .totals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 13px;
+  }
+  .totals strong {
+    font-size: 21px;
+  }
+}
+@media (max-width: 365px) {
+  .figure {
+    font-size: 36px;
+  }
+  .balance h2 {
+    font-size: 15px;
+  }
+  .hero-pass {
+    width: 34%;
+  }
+  .feed-title h2 {
+    font-size: 22px;
+  }
+  .job strong {
+    font-size: 16px;
+  }
+}
+
+.learn-link {
+  margin: 0 0 20px;
+  color: var(--darkred);
+  font-weight: 600;
+}
+.see-plan {
+  display: none;
+}
+@media (max-width: 760px) {
+  .see-plan {
+    display: block;
+    float: right;
+    color: var(--darkred);
+    font-weight: 650;
+    font-size: 14px;
+  }
+  .hero-pass {
+    width: 35%;
+    right: 6%;
+    max-width: 135px;
+  }
+  .figure {
+    font-size: clamp(32px, 10vw, 45px);
+    margin: 10px 0 26px;
+  }
+  .balance h2 {
+    max-width: 55%;
+  }
+}
+@media (max-width: 365px) {
+  .hero-pass {
+    width: 31%;
+  }
+  .balance h2 {
+    max-width: 62%;
+  }
+}
+
+@media (max-width: 760px) {
+  .hub dialog {
+    max-height: 94svh;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .hub dialog h3 {
+    margin: 17px 0 7px;
+  }
+  .hub dialog ul {
+    margin-block: 8px;
+  }
+  .hub dialog form {
+    margin-top: 14px;
+    padding-top: 5px;
+  }
+  .hub dialog .btn {
+    margin-top: 12px;
+  }
+  .hub dialog :is(input, textarea) {
+    font-size: 16px;
+  }
+  .hub dialog .terms {
+    padding: 9px 0;
+  }
+}

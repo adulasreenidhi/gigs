@@ -1,0 +1,224 @@
+.access {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 50% 28%, #cce9ff, transparent 75%),
+    linear-gradient(#fff, #f1f8ff);
+  padding-bottom: 56px;
+}
+.access .top > :last-child {
+  font-weight: 650;
+  font-size: 15px;
+}
+.sheet {
+  width: min(514px, 94%);
+  margin: clamp(18px, 5vh, 64px) auto 0;
+  background: white;
+  padding: clamp(21px, 4vw, 42px);
+  border: 1px solid #dde8f4;
+  box-shadow: 0 12px 50px #30517b12;
+  border-radius: 26px;
+  overflow-wrap: anywhere;
+}
+.sheet h1 {
+  font-size: clamp(32px, 5vw, 44px);
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+.sheet h1 em {
+  font:
+    italic 1.17em/1 "Instrument Serif",
+    serif;
+  color: var(--red);
+  letter-spacing: -0.035em;
+}
+.sheet .kicker {
+  margin-bottom: 9px;
+}
+.sheet p {
+  font-size: 15px;
+  margin: 10px 0;
+}
+.sheet h3,
+.plan {
+  margin: 23px 0 9px;
+}
+.sheet label,
+.sheet summary {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  margin: 17px 0 6px;
+}
+.sheet input:not([type="checkbox"]),
+.sheet select {
+  display: block;
+  font-size: 16px;
+  font-weight: 450;
+  background: white;
+  border: 1px solid #c7d3e2;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 10px 13px;
+  width: 100%;
+  margin-top: 6px;
+}
+.sheet .btn {
+  width: 100%;
+  margin-top: 20px;
+  min-height: 50px;
+}
+.sheet .footnote,
+.sheet .inklink {
+  display: block;
+  text-align: center;
+  margin: 20px auto 0;
+  font-size: 15px;
+}
+.sheet .footnote a,
+.sheet a.footnote,
+.sheet .inklink,
+.sheet summary {
+  color: var(--darkred);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tabs,
+.inline,
+.pair,
+.picks,
+.pick strong,
+.sheet .tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tabs {
+  background: var(--ice);
+  padding: 5px;
+  border-radius: 14px;
+}
+.tabs button {
+  flex: 1;
+  border-radius: 11px;
+  min-height: 42px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.tabs [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.password {
+  position: relative;
+}
+.sheet .password input {
+  padding-right: 46px;
+}
+.password button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 46px;
+  display: grid;
+  place-items: center;
+}
+.sheet .tick {
+  font-size: 14px;
+  font-weight: 500;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.tick input {
+  margin: 1px 0;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--red);
+}
+.pair label {
+  flex: 1;
+  min-width: 0;
+}
+.picks {
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 16px 0 6px;
+}
+.picks button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  border-radius: 90px;
+  border: 1px solid #becde0;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.picks [aria-pressed="true"],
+.pick[aria-pressed="true"] {
+  background: var(--ice);
+  border-color: #6192c7;
+}
+.inline .inklink {
+  margin: 5px 10px 0;
+}
+.sheet details {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.sheet summary {
+  display: list-item;
+}
+.pick,
+.notice,
+.issue {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  text-align: left;
+  padding: 14px;
+  margin: 12px 0;
+  font-size: 14px;
+  background: var(--ice);
+}
+.pick {
+  text-align: left;
+  border: 1px solid var(--line);
+}
+.pick strong {
+  justify-content: space-between;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.pick:hover,
+.picks button:hover {
+  border-color: var(--ink);
+}
+.pick p {
+  margin-bottom: 0;
+}
+.sheet .issue,
+.sheet [role="alert"] {
+  color: var(--darkred);
+  background: #fff3f5;
+}
+.idpreview {
+  width: 100%;
+  max-height: 190px;
+  object-fit: contain;
+}
+@media (max-width: 480px) {
+  .sheet {
+    border-radius: 19px;
+  }
+  .sheet .btn {
+    font-size: 15px;
+    padding-inline: 12px;
+  }
+  .access .top {
+    width: 89%;
+  }
+}

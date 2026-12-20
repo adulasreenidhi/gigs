@@ -1,0 +1,373 @@
+.deck {
+  width: 100%;
+  margin: clamp(48px, 7.2vh, 83px) auto 0;
+  position: relative;
+  isolation: isolate;
+}
+.stack {
+  width: min(39vw, 445px);
+  aspect-ratio: 1.61;
+  position: relative;
+  isolation: isolate;
+  margin: auto;
+  perspective: 1600px;
+}
+.slot {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.56s cubic-bezier(0.2, 0.65, 0.15, 1);
+  transform-origin: center 85%;
+  border-radius: 5% / 8%;
+}
+.center {
+  z-index: 3;
+  transform: translateY(-3%) rotate(-4deg);
+}
+.left {
+  transform: translate(-31%, 1%) rotate(-16deg) scale(0.91);
+  z-index: 2;
+}
+.right {
+  transform: translate(31%, 1%) rotate(14deg) scale(0.91);
+  z-index: 1;
+}
+.plastic,
+.surfaces,
+.face {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 5% / 8%;
+}
+.plastic {
+  position: relative;
+  container-type: inline-size;
+  perspective: 1250px;
+  aspect-ratio: 1.61;
+  isolation: isolate;
+  touch-action: pan-y;
+  padding: 0;
+  background: transparent;
+  outline-offset: 6px;
+}
+.surfaces {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tiltY, 0deg))
+    rotateY(calc(var(--tiltX, 0deg) + var(--turn, 0deg)));
+  transition: transform 0.5s cubic-bezier(0.2, 0.72, 0.25, 1);
+  box-shadow:
+    0 3px 5px #1a1a1a1a,
+    0 16px 36px -12px #1a1a1a33,
+    0 34px 42px -27px #1a1a1a12;
+}
+.turned {
+  --turn: 180deg;
+}
+.face {
+  color: #fff;
+  text-align: left;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    inset 0 0 0 1px #ffffff52,
+    inset 1px 2px 2px #ffffff55,
+    inset -1px -2px 1px #0002;
+  transform: translateZ(0.2px);
+}
+.red {
+  background: #c8102e;
+}
+.night {
+  background: #1a1a1a;
+}
+.paper {
+  background: #faf7f5;
+  border: 1px solid #e8e2de;
+  color: #1a1a1a;
+}
+.engraving {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  opacity: 0.52;
+  mask-image: linear-gradient(100deg, transparent 40%, #000 85%);
+  pointer-events: none;
+}
+.paper .engraving {
+  color: #6b6460;
+  opacity: 0.35;
+}
+.passtop,
+.passbottom,
+.backfoot,
+.chiprow {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.passtop {
+  top: 8%;
+}
+.cardlogo {
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  font-size: 6.7cqw;
+  line-height: 1.05;
+}
+.cardlogo b {
+  font-weight: 600;
+  letter-spacing: -0.06em;
+}
+.passtype {
+  font-size: 2.68cqw;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.chiprow {
+  top: 32%;
+  justify-content: start;
+  gap: 3cqw;
+}
+.chip {
+  position: relative;
+  display: flex;
+  width: 12cqw;
+  border-radius: 1.7cqw;
+  overflow: hidden;
+  color: #6b6460;
+  background: #e8e2de;
+  box-shadow:
+    inset 0 0 0 1px #fff8,
+    0 1px 3px #0003;
+}
+.chip svg {
+  width: 100%;
+}
+.contactless {
+  transform: rotate(90deg);
+  height: 7cqw;
+  width: 7cqw;
+  opacity: 0.92;
+}
+.cardnumber {
+  position: absolute;
+  top: 54%;
+  left: 7%;
+  font: 500 3.15cqw/1.15 var(--font);
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px #1113;
+}
+.passbottom {
+  bottom: 9%;
+  align-items: flex-end;
+}
+.holder {
+  display: grid;
+  line-height: 1.25;
+  gap: 0.5cqw;
+  max-width: 70%;
+}
+.holder strong,
+.holder span,
+.skillback,
+.workback span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.holder strong {
+  font-size: 5.55cqw;
+  letter-spacing: -0.045em;
+}
+.holder span {
+  font-size: 3.18cqw;
+  opacity: 0.92;
+}
+.passrating {
+  display: flex;
+  align-items: center;
+  font-size: 4.6cqw;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.passrating svg {
+  width: 4cqw;
+  height: 4cqw;
+  margin-right: 1cqw;
+}
+.passrating small {
+  font-size: 3.1cqw;
+  font-weight: 500;
+  align-self: flex-end;
+  opacity: 0.82;
+}
+.reverse {
+  transform: rotateY(180deg) translateZ(0.2px);
+}
+.stripe {
+  display: block;
+  width: 100%;
+  height: 17%;
+  margin: 5% 0;
+  background: #1a1a1a;
+}
+.skillback,
+.workback {
+  display: block;
+  margin: 2cqw 7%;
+  font-weight: 700;
+  font-size: 4cqw;
+}
+.workback {
+  display: grid;
+  font-size: 3.25cqw;
+  font-weight: 500;
+  gap: 1cqw;
+}
+.backfoot {
+  bottom: 7%;
+  font-size: 2.9cqw;
+  letter-spacing: 0.05em;
+}
+.backfoot svg {
+  width: 4cqw;
+  height: 4cqw;
+}
+.switch {
+  width: 46px;
+  height: 46px;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+
+  border: 1px solid var(--line);
+  background: #faf7f5;
+  top: 51%;
+  z-index: 5;
+  transform: translateY(-50%);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.switch:hover {
+  background: var(--ink);
+  color: white;
+}
+.switch svg {
+  width: 21px;
+}
+.prev {
+  right: 139%;
+}
+.next {
+  left: 139%;
+}
+.flip-note {
+  font-size: 14px;
+  color: var(--muted);
+}
+.deckmeta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  margin-top: 35px;
+  z-index: 4;
+}
+.dot {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  height: 36px;
+}
+.dot span {
+  width: 7px;
+  height: 7px;
+  border-radius: 9px;
+  background: #6b646080;
+  transition: width 0.3s;
+}
+.dot[aria-pressed="true"] span {
+  width: 24px;
+  background: var(--red);
+}
+.personal {
+  width: min(100%, 396px);
+  margin: 24px auto;
+  text-align: center;
+}
+.personal .plastic {
+  height: auto;
+}
+.personal .surfaces {
+  position: absolute;
+  inset: 0;
+}
+.personal .hint {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+@media (max-width: 850px) {
+  .stack {
+    width: 48vw;
+  }
+  .prev {
+    right: 135%;
+  }
+  .next {
+    left: 135%;
+  }
+}
+@media (max-width: 650px) {
+  .stack {
+    width: min(72vw, 321px);
+  }
+  .deck {
+    margin-top: 56px;
+  }
+  .left {
+    transform: translate(-16%, 1%) rotate(-15deg) scale(0.94);
+  }
+  .right {
+    transform: translate(16%, 1%) rotate(13deg) scale(0.94);
+  }
+  .switch {
+    top: calc(100% + 53px);
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .prev {
+    right: calc(50% + 46px);
+  }
+  .next {
+    left: calc(50% + 46px);
+  }
+  .deckmeta {
+    pointer-events: none;
+  }
+  .dot {
+    pointer-events: auto;
+  }
+  .passtype {
+    font-size: 3cqw;
+  }
+  .holder span {
+    font-size: 3.6cqw;
+  }
+  .cardnumber {
+    font-size: 3.5cqw;
+  }
+}

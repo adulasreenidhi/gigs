@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: st-gigs
+    runtime: node
+    plan: free
+    buildCommand: npm ci --prefix Backend --omit=dev && npm ci --prefix Frontend --include=dev && npm run build --prefix Frontend
+    startCommand: node Backend/app/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.13.1"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_PAYMENTS
+        value: "true"
+      - key: MOBILE_PROVIDER
+        value: disabled

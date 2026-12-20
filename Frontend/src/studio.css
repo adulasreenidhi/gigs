@@ -1,0 +1,328 @@
+.hub.studio .who a {
+  display: inline;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--ink);
+  border: none;
+  font-size: 15px;
+}
+.desk {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 7%;
+  padding-top: 48px;
+}
+.desk aside {
+  align-self: start;
+  position: sticky;
+  top: 20px;
+}
+.desk aside strong {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+.desk aside p {
+  text-transform: capitalize;
+}
+.studio .desk nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  margin: 24px 0;
+}
+.studio .desk nav a {
+  padding: 11px 16px;
+  line-height: 1.4;
+  border-radius: 9px;
+  border: none;
+}
+.studio .desk nav a.active {
+  background: var(--ink);
+  color: white;
+  border: none;
+}
+.desk aside select {
+  display: none;
+}
+.desk small,
+.panel small {
+  color: var(--muted);
+}
+.panel .bar,
+.panel .quick,
+.panel .flag,
+.skill-summary,
+.stats {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.panel .bar {
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.panel .bar h1 {
+  font-size: clamp(36px, 4vw, 54px);
+}
+.panel .bar button {
+  padding: 11px;
+  flex-shrink: 0;
+}
+.panel p,
+.panel ul {
+  margin: 9px 0;
+  white-space: pre-line;
+}
+.panel h2 {
+  margin: 30px 0 15px;
+}
+.panel h3 {
+  font-size: 22px;
+}
+.panel section,
+.panel details {
+  border-top: 1px solid var(--line);
+  padding: 19px 0;
+}
+.panel section section,
+.panel details section {
+  padding: 16px 0;
+}
+.panel details details {
+  padding: 14px 0;
+}
+.panel summary {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.panel summary::after {
+  content: "+";
+  font-size: 23px;
+  color: var(--red);
+}
+.panel details[open] > summary {
+  margin-bottom: 15px;
+}
+.panel details[open] > summary::after {
+  content: "−";
+}
+.panel .quick {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin: 8px 10px 6px 0;
+  vertical-align: middle;
+}
+.panel .line-act,
+.panel a {
+  font-weight: 650;
+  color: var(--darkred);
+  margin-right: 10px;
+}
+.panel .line-act {
+  min-height: 41px;
+}
+.panel .line-act:hover,
+.panel a:hover,
+.panel summary:hover {
+  text-decoration: underline;
+}
+.panel .entry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 18px 0;
+  margin: 0;
+  border: none;
+}
+.panel .entry .wide,
+.panel .entry [role="alert"] {
+  grid-column: 1/-1;
+}
+.panel label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.panel .entry .btn {
+  margin: 0;
+  align-self: end;
+}
+.panel .flag {
+  gap: 9px;
+  padding: 12px 0;
+}
+.panel input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--red);
+}
+.panel input:not([type="checkbox"]),
+.panel textarea,
+.panel select,
+.desk aside select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  font: 400 16px/1.4 var(--font);
+  background: white;
+  border: 1px solid #cdc5c1;
+  border-radius: 9px;
+  margin-top: 6px;
+}
+.panel textarea {
+  display: block;
+  resize: vertical;
+}
+.panel img {
+  max-width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+}
+.panel [role="alert"] {
+  color: var(--darkred);
+  background: #ffefef;
+  padding: 10px;
+  border-radius: 8px;
+}
+.panel .notice-ok {
+  position: sticky;
+  top: 6px;
+  z-index: 5;
+  background: var(--ink);
+  color: white;
+  border-radius: 10px;
+  padding: 12px 18px;
+}
+.panel .quiet {
+  padding-block: 15px;
+}
+.skill-summary,
+.stats {
+  justify-content: space-between;
+  background: var(--ink);
+  border-radius: 18px;
+  color: white;
+  margin: 28px 0;
+  padding: 28px 32px;
+  flex-wrap: wrap;
+}
+.stats strong {
+  display: block;
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+.skill-summary .personal {
+  width: 46%;
+  margin: 0;
+  transform: rotate(-4deg);
+}
+.skill-summary .hint {
+  display: none;
+}
+.skill-summary > div:last-child {
+  width: 45%;
+}
+.skill-summary p,
+.skill-summary a {
+  color: var(--paper);
+}
+.skill-summary a {
+  text-decoration: underline;
+}
+.panel blockquote {
+  margin: 15px 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--red);
+}
+.hub dialog.panel h2,
+.hub dialog .panel h2 {
+  margin-top: 10px;
+}
+@media (max-width: 800px) {
+  .desk {
+    display: block;
+    padding-top: 20px;
+  }
+  .desk aside {
+    position: static;
+    margin-bottom: 23px;
+  }
+  .studio .desk aside nav,
+  .desk aside strong,
+  .desk aside p {
+    display: none;
+  }
+  .desk aside select {
+    display: block;
+    background: var(--ink);
+    color: white;
+    margin: 0 0 6px;
+  }
+  .panel .entry {
+    grid-template-columns: 1fr;
+  }
+  .panel .entry label {
+    grid-column: 1;
+  }
+  .panel summary {
+    font-size: 17px;
+  }
+  .skill-summary,
+  .stats {
+    padding: 22px;
+  }
+  .skill-summary .personal,
+  .skill-summary > div:last-child {
+    width: 100%;
+    transform: none;
+  }
+  .skill-summary .personal {
+    margin: 0 auto;
+  }
+  .stats > div {
+    width: 44%;
+  }
+  .studio .who {
+    gap: 10px;
+  }
+  .hub.studio .who a {
+    font-size: 13px;
+  }
+  .studio header .hub-width {
+    min-height: 66px;
+    padding-top: 0;
+  }
+  .panel .bar {
+    gap: 6px;
+  }
+  .hub header nav {
+    gap: 6px;
+  }
+  .hub header nav a {
+    font-size: 14px;
+  }
+  .hub-return {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .studio .who {
+    gap: 6px;
+  }
+  .studio .logo {
+    font-size: 25px;
+  }
+  .hub.studio .who a {
+    font-size: 12px;
+  }
+  .hub header nav a {
+    font-size: 13px;
+  }
+}
