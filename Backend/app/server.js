@@ -1,11 +1,12 @@
-import { connect } from "./db.js";
-import { app } from "./api.js";
+import { existsSync } from "node:fs";
+if (existsSync(".env")) process.loadEnvFile(".env");
+const { connect } = await import("./db.js");
+const { app } = await import("./api.js");
 try {
   await connect();
   const port = Number(process.env.PORT || 5000);
-  const host = process.env.HOST || "127.0.0.1";
-  app.listen(port, host, () =>
-    console.log("st. Gigs listening on http://" + host + ":" + port),
+  app.listen(port, "0.0.0.0", () =>
+    console.log("st. Gigs listening on 0.0.0.0:" + port),
   );
 } catch (error) {
   console.error(

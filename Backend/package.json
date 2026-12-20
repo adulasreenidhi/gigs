@@ -6,7 +6,7 @@
   "scripts": {
     "admin": "node --env-file=.env app/provision.js",
     "db": "node app/local.js",
-    "start": "node --env-file=.env app/server.js",
+    "start": "node app/server.js",
     "dev": "node --watch --env-file=.env app/server.js",
     "test": "node --test test.js",
     "seed": "node --env-file=.env app/seed.js",

@@ -24,7 +24,7 @@ On Render, run the command in the service Shell if available. For a separate Bac
 
 ## Environment and React
 
-HOST defaults to 127.0.0.1, PORT to 5000. CLIENT_ORIGINS is a comma-separated list of browser origins (scheme, hostname and port only, no trailing slash). Restart after editing. CORS controls browser access. Protected endpoints independently require a signed token. JWT_SECRET signs eight-hour tokens and must stay private. Rotating it signs everyone out.
+The API binds to 0.0.0.0, and PORT defaults to 5000. An existing .env file is loaded on startup. HOST is used by local demo/seed safeguards; it does not change the API bind address. CLIENT_ORIGINS is a comma-separated list of browser origins (scheme, hostname and port only, no trailing slash). Restart after editing. CORS controls browser access. Protected endpoints independently require a signed token. JWT_SECRET signs eight-hour tokens and must stay private. Rotating it signs everyone out.
 
 Set only VITE_API_URL in the React app, as in Frontend/.env.example. Restart Vite. Using the URL including /api, call
 
@@ -41,7 +41,7 @@ const gigs = await fetch(base + '/gigs?matched=true', {
 })
 ```
 
-For phone testing on trusted private Wi-Fi use a fresh database name (without the demo accounts), HOST=0.0.0.0 with npm start, Vite --host, CLIENT_ORIGINS including http://PC_LAN_IP:5173 and VITE_API_URL=http://PC_LAN_IP:5000/api. Keep MongoDB bound to loopback. Use test information only over HTTP. For deployment use HTTPS and ideally proxy /api on the frontend origin.
+For phone testing on trusted private Wi-Fi use a fresh database name (without the demo accounts), npm start (the API binds to 0.0.0.0), Vite --host, CLIENT_ORIGINS including http://PC_LAN_IP:5173 and VITE_API_URL=http://PC_LAN_IP:5000/api. Keep MongoDB bound to loopback. Use test information only over HTTP. For deployment use HTTPS and ideally proxy /api on the frontend origin.
 
 OPENAI_API_KEY is optional. OPENAI_MODEL is configurable. The coach sends only the gig title, criteria and missing skill labels to the Responses API with store disabled. Missing keys, timeout or provider errors return a local checklist. Never include secrets in gig text. Disable the key on public demos without cost controls.
 
