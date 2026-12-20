@@ -10,6 +10,7 @@
     "dev": "node --watch --env-file=.env app/server.js",
     "test": "node --test test.js",
     "seed": "node --env-file=.env app/seed.js",
+    "seed:samples": "node --env-file-if-exists=.env app/seed-sample-needs.js",
     "demo": "node --env-file=.env app/demo.js"
   },
   "keywords": [],

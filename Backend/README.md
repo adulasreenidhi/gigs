@@ -16,6 +16,12 @@ Run `npm run demo` for MongoDB, sample records and the API in one terminal. Chec
 - For development with separate processes use `npm run db`, then `npm run dev` in a second terminal. Optional `npm run seed` creates local examples. Do not run these alongside demo.
 - For Atlas use a separate unseeded database, a scoped database user, your server IP in the access list and MONGODB_URI=mongodb+srv://USER:ENCODED_PASSWORD@CLUSTER/st_gigs with your actual cluster address. Run `npm start`. Keep passwords out of source control.
 
+## Seeding prototype nearby requests
+
+Google Places is optional. To add fictional nearby requests to an Atlas-backed prototype, first register a recruiter account on the deployed app. From the Backend directory, run `npm run seed:samples -- recruiter@example.com --confirm` with `MONGODB_URI` set to the deployed database. The command inserts three requests for Canva, web design and writing under that recruiter; repeat runs do not overwrite existing requests. They are located near the sample campus coordinates in Hyderabad, so test nearby search around that location. This does not create shared demo accounts.
+
+On Render, run the command in the service Shell if available. For a separate Backend service, run the command as shown; for the combined root-directory service, use `npm run seed:samples --prefix Backend -- recruiter@example.com --confirm`. If using your local machine, keep the Atlas URI in the ignored `Backend/.env` file and make sure Atlas permits your current IP. Never commit or share the URI.
+
 ## Environment and React
 
 HOST defaults to 127.0.0.1, PORT to 5000. CLIENT_ORIGINS is a comma-separated list of browser origins (scheme, hostname and port only, no trailing slash). Restart after editing. CORS controls browser access. Protected endpoints independently require a signed token. JWT_SECRET signs eight-hour tokens and must stay private. Rotating it signs everyone out.
