@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Action, Data, Fold, date, External, readable } from "./Workbench";
-import { session, useAction, label } from "./api";
+import { apiUrl, session, useAction, label } from "./api";
 import { Proof } from "./Skills";
 function CardReview({ r }) {
   const [image, set] = useState(""),
@@ -10,12 +10,10 @@ function CardReview({ r }) {
     if (image) return () => URL.revokeObjectURL(image);
   }, [image]);
   async function view() {
-    const res = await fetch(
-      (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "") +
-        path +
-        "/image",
-      { headers: { Authorization: "Bearer " + session() }, cache: "no-store" },
-    );
+    const res = await fetch(apiUrl(path + "/image"), {
+      headers: { Authorization: "Bearer " + session() },
+      cache: "no-store",
+    });
     if (!res.ok) throw Error("This ID is unavailable. Refresh the queue.");
     set(URL.createObjectURL(await res.blob()));
   }

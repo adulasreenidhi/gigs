@@ -12,8 +12,9 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { once } from "node:events";
 import { connect } from "./app/db.js";
 const origin = "http://localhost:5173";
+const deployedOrigin = "https://frontend.example";
 Object.assign(process.env, {
-  CLIENT_ORIGINS: origin,
+  CLIENT_ORIGINS: deployedOrigin,
   JWT_SECRET: randomUUID(),
   OPENAI_API_KEY: "",
   GOOGLE_PLACES_API_KEY: "",
@@ -58,6 +59,9 @@ test("ACE integration on isolated local MongoDB", async (t) => {
   await new Promise((resolve) => server.once("listening", resolve));
   t.after(() => server.close());
   const base = "http://127.0.0.1:" + server.address().port + "/api/";
+  const health = await fetch(base.replace(/\/api\/$/, "") + "/health");
+  assert.equal(health.status, 200);
+  assert.deepEqual(await health.json(), { ok: true });
   async function call(
     path,
     user,
@@ -78,7 +82,7 @@ test("ACE integration on isolated local MongoDB", async (t) => {
     if (data.startsWith("{") || data.startsWith("[")) return JSON.parse(data);
   }
   await t.test("CORS preflight and authentication", async () => {
-    for (const o of [origin, "https://other.example"]) {
+    for (const o of [origin, deployedOrigin, "https://other.example"]) {
       const r = await fetch(base + "gigs", {
         method: "OPTIONS",
         headers: {
@@ -89,7 +93,7 @@ test("ACE integration on isolated local MongoDB", async (t) => {
       });
       assert.equal(
         r.headers.get("access-control-allow-origin"),
-        o === origin ? o : null,
+        o === "https://other.example" ? null : o,
       );
     }
     await call("me", null, undefined, 401);

@@ -24,7 +24,7 @@ On Render, run the command in the service Shell if available. For a separate Bac
 
 ## Environment and React
 
-The API binds to 0.0.0.0, and PORT defaults to 5000. An existing .env file is loaded on startup. HOST is used by local demo/seed safeguards; it does not change the API bind address. CLIENT_ORIGINS is a comma-separated list of browser origins (scheme, hostname and port only, no trailing slash). Restart after editing. CORS controls browser access. Protected endpoints independently require a signed token. JWT_SECRET signs eight-hour tokens and must stay private. Rotating it signs everyone out.
+The API binds to 0.0.0.0, and PORT defaults to 5000. An existing .env file is loaded on startup. HOST is used by local demo/seed safeguards; it does not change the API bind address. GET /health returns a simple 200 response. CORS always allows http://localhost:5173; set CLIENT_ORIGINS to a comma-separated list that includes the deployed frontend origin (scheme, hostname and port only, no trailing slash). Restart after editing. Protected endpoints independently require a signed token. JWT_SECRET signs eight-hour tokens and must stay private. Rotating it signs everyone out.
 
 Set only VITE_API_URL in the React app, as in Frontend/.env.example. Restart Vite. Using the URL including /api, call
 

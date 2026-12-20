@@ -38,10 +38,13 @@ import { evaluations } from "./evaluations.js";
 
 export const app = express();
 if (process.env.RENDER === "true") app.set("trust proxy", 1);
-const origins = (process.env.CLIENT_ORIGINS || "")
-  .split(",")
-  .map((s) => s.trim())
-  .filter(Boolean);
+const origins = new Set([
+  "http://localhost:5173",
+  ...(process.env.CLIENT_ORIGINS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
+]);
 for (const o of origins)
   if (!/^https?:/.test(o) || new URL(o).origin !== o)
     throw Error("Invalid CLIENT_ORIGINS entry");
@@ -56,7 +59,7 @@ const limit = (n, options = {}) =>
 app.use(
   helmet(),
   cors({
-    origin: origins,
+    origin: [...origins],
     allowedHeaders: ["Content-Type", "Authorization", "X-Card-Consent"],
     maxAge: 600,
   }),
@@ -67,6 +70,7 @@ app.use((req, res, next) => {
   res.set("Cache-Control", "no-store");
   next();
 });
+app.get("/health", (_req, res) => res.status(200).json({ ok: true }));
 app.get("/api/health", (req, res) => {
   const ok = mongoose.connection.readyState === 1;
   res.status(ok ? 200 : 503).json({

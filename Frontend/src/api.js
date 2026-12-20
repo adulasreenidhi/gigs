@@ -1,5 +1,9 @@
 import { useState, useEffect } from "react";
-const base = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
+const origin = (import.meta.env.VITE_API_URL || "")
+  .replace(/\/+$/, "")
+  .replace(/\/api$/i, "");
+export const apiUrl = (path) =>
+  origin + "/api" + (path.startsWith("/") ? path : "/" + path);
 const key = "stg-session";
 export function session(token) {
   if (token === null) sessionStorage.removeItem(key);
@@ -19,7 +23,7 @@ export async function api(path, body, method = body ? "POST" : "GET") {
   }
   let response;
   try {
-    response = await fetch(base + path, {
+    response = await fetch(apiUrl(path), {
       method,
       headers,
       body,

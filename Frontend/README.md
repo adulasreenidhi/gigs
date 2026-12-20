@@ -14,7 +14,7 @@ Use Node 24, MongoDB with mongod on PATH and a configured local Backend/.env. Us
 
 Use only fictional details and a synthetic ID image in demo mode. Demo phone confirmation and review do not issue a real verification badge. The browser keeps the session in sessionStorage. Sign out on shared devices.
 
-Vite proxies /api to http://127.0.0.1:5000 by default. No frontend .env is required. For a separate API host set VITE_API_URL including /api before building and allow the exact frontend origin in the backend CLIENT_ORIGINS. Keep all credentials on the server.
+In development, Vite proxies /api to the local backend without rewriting the path; leave VITE_API_URL empty to use that proxy. For deployment, set VITE_API_URL to the backend origin only (without /api) before building; the client adds /api to every request. Set CLIENT_ORIGINS on the backend to include the deployed frontend's exact origin. Keep all credentials on the server.
 
 ## Checks
 
