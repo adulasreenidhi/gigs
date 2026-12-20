@@ -19,7 +19,11 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
+      - key: VERIFICATION_KEY
+        sync: false
       - key: DEMO_PAYMENTS
         value: "true"
       - key: MOBILE_PROVIDER
-        value: disabled
+        value: demo
+      - key: ALLOW_PUBLIC_DEMO_VERIFICATION
+        value: "true"

@@ -22,6 +22,44 @@ export async function verifyFlow(t, call, base, learner, r, x, admin) {
     .png()
     .toBuffer();
   await t.test(
+    "public demo verification requires the explicit Render prototype opt-in",
+    async () => {
+      const { demoAllowed } = await import("./app/mobile.js");
+      const keys = [
+        "ALLOW_PUBLIC_DEMO_VERIFICATION",
+        "DEMO_PAYMENTS",
+        "HOST",
+        "NODE_ENV",
+        "RENDER",
+      ];
+      const saved = Object.fromEntries(
+        keys.map((key) => [key, process.env[key]]),
+      );
+      try {
+        Object.assign(process.env, {
+          ALLOW_PUBLIC_DEMO_VERIFICATION: "false",
+          DEMO_PAYMENTS: "true",
+          HOST: "0.0.0.0",
+          NODE_ENV: "production",
+          RENDER: "true",
+        });
+        assert.equal(demoAllowed("203.0.113.10"), false);
+        process.env.ALLOW_PUBLIC_DEMO_VERIFICATION = "true";
+        assert.equal(demoAllowed("203.0.113.10"), true);
+        process.env.DEMO_PAYMENTS = "false";
+        assert.equal(demoAllowed("203.0.113.10"), false);
+        process.env.DEMO_PAYMENTS = "true";
+        process.env.HOST = "127.0.0.1";
+        assert.equal(demoAllowed("127.0.0.1"), true);
+      } finally {
+        for (const key of keys) {
+          if (saved[key] === undefined) delete process.env[key];
+          else process.env[key] = saved[key];
+        }
+      }
+    },
+  );
+  await t.test(
     "phone ownership, expiry limits, duplicate numbers and demo separation",
     async () => {
       const phone = "9000000001";

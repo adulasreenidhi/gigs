@@ -51,18 +51,24 @@ export async function twilio(endpoint, data, request = fetch) {
   if (!result.ok) throw Error("SMS unavailable");
   return result.json();
 }
+export function demoAllowed(ip) {
+  const local =
+    env.HOST === "127.0.0.1" &&
+    env.DEMO_PAYMENTS === "true" &&
+    ["127.0.0.1", "::ffff:127.0.0.1"].includes(ip);
+  const publicPrototype =
+    env.ALLOW_PUBLIC_DEMO_VERIFICATION === "true" &&
+    env.NODE_ENV === "production" &&
+    env.RENDER === "true" &&
+    env.HOST === "0.0.0.0" &&
+    env.DEMO_PAYMENTS === "true";
+  return local || publicPrototype;
+}
 function mobile(req, res, next) {
   if (!["student", "recruiter"].includes(req.user.role))
     return res.sendStatus(403);
   const mode = env.MOBILE_PROVIDER;
-  if (
-    mode === "demo" &&
-    !(
-      env.HOST === "127.0.0.1" &&
-      env.DEMO_PAYMENTS === "true" &&
-      ["127.0.0.1", "::ffff:127.0.0.1"].includes(req.ip)
-    )
-  )
+  if (mode === "demo" && !demoAllowed(req.ip))
     return res.sendStatus(403);
   if (
     !["demo", "twilio"].includes(mode) ||
